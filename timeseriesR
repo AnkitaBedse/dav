@@ -1,0 +1,13 @@
+data <- read.csv("AirPassengers.csv")
+
+num_col <- sapply(data, is.numeric)
+values <- data[, which(num_col)[1]]
+
+ts_data <- ts(values, frequency = 12)
+
+plot(ts_data)
+
+result <- decompose(ts_data)
+
+plot(result)
+

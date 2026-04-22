@@ -1,0 +1,42 @@
+# Load data
+data <- data.frame(x=1:10, y=11:20)
+
+# 1. ggplot2
+library(ggplot2)
+
+g <- ggplot(data, aes(x=x, y=y))
+g_point <- g + geom_point()
+g_line  <- g + geom_line()
+g_bar   <- g + geom_bar(stat="identity")
+g_final <- g_point + theme_minimal()
+
+g_point
+g_line
+g_bar
+g_final
+
+
+# 2. plotly
+library(plotly)
+
+p <- plot_ly(data, x=~x, y=~y)
+p <- add_markers(p)   # scatter
+p <- add_lines(p)     # line
+p <- layout(p, title="Plotly Chart")
+
+p
+options(viewer = NULL)
+
+
+# 3. lattice
+library(lattice)
+
+p_xy   <- xyplot(y ~ x, data=data)
+p_hist <- histogram(~y, data=data)
+p_den  <- densityplot(~y, data=data)
+
+p_xy
+p_hist
+p_den
+
+

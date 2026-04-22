@@ -1,0 +1,16 @@
+# 1. Load data
+data <- read.csv("AirPassengers.csv", check.names = FALSE)
+
+# 2. Convert to time series
+ts_data <- ts(data[["#Passengers"]], frequency = 12)
+
+# 3. Fit ARIMA model
+model <- arima(ts_data, order = c(1,1,1))
+
+# 4. Create forecast (IMPORTANT)
+forecast <- predict(model, n.ahead = 5)
+
+# 5. Plot
+plot(ts_data)
+lines(forecast$pred, col = "red")
+

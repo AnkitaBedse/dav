@@ -1,0 +1,7 @@
+library(syuzhet)
+
+data <- read.csv("data2.csv")
+
+sentiment <- get_sentiment(data$text, method = "syuzhet")
+
+print(sentiment)
